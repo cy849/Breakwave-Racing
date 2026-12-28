@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <title>逐浪飞驰 · BREAKWAVE</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg
+      style="position: absolute; width: 0; height: 0"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <symbol id="flag" viewBox="0 0 24 24">
+          <path d="M5 22V3m0 1c5-5 9 4 16-1v11c-7 5-11-4-16 1" />
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M5 4h5v5H5m5 0h5v5h-5m5-10h5v5h-5"
+          />
+        </symbol>
+        <symbol id="volume" viewBox="0 0 24 24">
+          <path d="M3 9v6h4l5 4V5L7 9zm13-1q4 4 0 8m3-11q7 7 0 14" />
+        </symbol>
+        <symbol id="view" viewBox="0 0 24 24">
+          <path d="M2 7h5l2-3h6l2 3h5v13H2z" />
+          <circle cx="12" cy="13" r="4" />
+        </symbol>
+        <symbol id="pin" viewBox="0 0 24 24">
+          <path d="M12 22Q-3 7 8 3Q12 1 16 3Q27 7 12 22Z" />
+          <circle cx="12" cy="9" r="2" />
+        </symbol>
+        <symbol id="back" viewBox="0 0 24 24">
+          <path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7" />
+        </symbol>
+        <symbol id="bolt" viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M13 1h8l-7 9h6L5 24l5-11H4z"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <div class="logo"><i></i>逐浪<b>飞驰</b></div>
+      <div class="location">
+        <svg><use href="#pin" /></svg><span id="area">日光海岸</span><em></em
+        ><span id="mode">自由漫游</span>
+      </div>
+    </header>
+    <nav>
+      <button id="reset" title="回到道路 R">
+        <svg><use href="#back" /></svg></button
+      ><button id="cam" title="切换视角 C">
+        <svg><use href="#view" /></svg></button
+      ><button id="sound" title="引擎音效 M" class="muted">
+        <svg><use href="#volume" /></svg></button
+      ><button id="pause" title="暂停 Esc">
+        <svg viewBox="0 0 24 24">
+          <path stroke-width="4.5" d="M8 4v16m8-16v16" />
+        </svg>
+      </button>
+    </nav>
+    <div id="raceHud" hidden>
+      <strong id="clock"></strong><span id="gate"></span>
+    </div>
+    <div id="toast" hidden></div>
+    <aside>
+      <div class="map">
+        <canvas width="360" height="360" id="map"></canvas><strong>N</strong>
+      </div>
+      <button id="race">
+        <svg><use href="#flag" /></svg><span>环岛挑战</span><small>›</small>
+      </button>
+    </aside>
+    <div id="dash">
+      <div class="digits">
+        <i id="gear">N</i><strong id="speed">000</strong><b>KM/H</b>
+      </div>
+      <div id="meter"></div>
+      <div class="nitro">
+        <svg><use href="#bolt" /></svg>N₂O
+        <div><i id="tank"></i></div>
+        <span id="fuel">100</span>
+      </div>
+    </div>
+    <footer>
+      <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 驾驶 <kbd>空格</kbd> 漂移
+      <kbd>Shift</kbd> 氮气 <kbd>R</kbd> 复位
+    </footer>
+    <section id="touch">
+      <div>
+        <button data-key="left">❮</button><button data-key="right">❯</button>
+      </div>
+      <div>
+        <button data-key="drift">漂移</button
+        ><button data-key="boost">
+          <svg><use href="#bolt" /></svg></button
+        ><button data-key="down">刹车</button
+        ><button data-key="up">油门</button>
+      </div>
+    </section>
+    <dialog id="panel">
+      <h2 id="title"></h2>
+      <p id="info"></p>
+      <button id="resume">继续驾驶</button><button id="again">重新挑战</button
+      ><button id="leave">自由漫游</button>
+    </dialog>
+    <script src="three.min.js"></script>
+    <script src="car.js"></script>
+    <script src="landmarks.js"></script>
+    <script src="world.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

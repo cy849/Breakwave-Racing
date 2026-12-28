@@ -1,0 +1,480 @@
+* {
+  box-sizing: border-box;
+  user-select: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  margin: 0;
+  background: #6dcfff;
+  color: white;
+  font:
+    bold 15px Arial,
+    "Microsoft YaHei",
+    sans-serif;
+  overflow: hidden;
+  --edge: max(3vw, env(safe-area-inset-left), 18px);
+  --ink: #071c3bdb;
+  --cyan: #47faff;
+  --gold: #ffe140;
+}
+body > canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+body:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    #00488644,
+    transparent 20%,
+    transparent 68%,
+    #07173375
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+header,
+nav,
+aside,
+footer,
+#dash,
+#touch,
+#raceHud,
+#toast {
+  position: fixed;
+}
+header,
+nav {
+  top: max(4vh, env(safe-area-inset-top), 14px);
+}
+header,
+aside {
+  left: var(--edge);
+}
+nav,
+#dash {
+  right: var(--edge);
+}
+svg {
+  width: 1.48em;
+  height: 1.48em;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 1px solid #ffffff69;
+  background: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px #05244635;
+  transition: filter 0.15s;
+}
+button:hover {
+  filter: brightness(1.24);
+}
+button:active,
+.held {
+  filter: brightness(1.5);
+  box-shadow: inset 0 0 14px #fff9;
+}
+nav,
+.location,
+.nitro,
+footer,
+.logo,
+.digits {
+  display: flex;
+  align-items: center;
+}
+nav {
+  gap: 9px;
+}
+nav button {
+  width: 46px;
+  height: 44px;
+  border-radius: 14px;
+  position: relative;
+}
+.muted:after {
+  content: "";
+  width: 65%;
+  height: 2px;
+  background: white;
+  transform: rotate(-49deg);
+  position: absolute;
+  box-shadow: 0 1px 0 #123;
+}
+.logo {
+  font-size: clamp(28px, 3vw, 46px);
+  font-weight: 1000;
+  letter-spacing: -2px;
+  transform: skew(-13deg);
+  text-shadow:
+    1px 3px #133d78,
+    2px 5px #15365d,
+    0 4px 12px #1239;
+  line-height: 1.15;
+}
+.logo b {
+  color: var(--gold);
+  font-weight: 1000;
+}
+.logo i {
+  width: 0.38em;
+  height: 0.84em;
+  background: var(--gold);
+  transform: skew(-18deg);
+  margin: 0 0.27em 0 0.5em;
+  box-shadow:
+    -0.23em 0 0 -0.055em white,
+    -0.44em 0 0 -0.1em var(--cyan),
+    0 3px 0 #173568;
+}
+.location {
+  margin-top: 13px;
+  background: var(--ink);
+  padding: 7px 15px 7px 10px;
+  border-radius: 9px;
+  gap: 7px;
+  font-size: 14px;
+  width: max-content;
+}
+.location svg,
+#mode,
+.nitro {
+  color: var(--cyan);
+}
+em {
+  height: 13px;
+  width: 1px;
+  background: #fff6;
+  margin: 0 4px;
+}
+aside,
+#dash {
+  bottom: 5vh;
+}
+aside {
+  width: clamp(156px, 14vw, 215px);
+}
+.map {
+  position: relative;
+  aspect-ratio: 1;
+  border: 3px solid #ffffffed;
+  border-radius: 50%;
+  background: #066594aa;
+  box-shadow:
+    0 4px 18px #001e49aa,
+    inset 0 0 0 5px #142e52a3;
+  overflow: hidden;
+}
+.map canvas {
+  width: 100%;
+}
+.map strong {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 1%;
+  font: 900 12px Arial;
+  text-shadow: 0 1px 3px #000;
+}
+#race,
+#resume {
+  background: linear-gradient(#ffef68, #ffcb14);
+  color: #122343;
+  font-size: 18px;
+  font-weight: 1000;
+  gap: 10px;
+  margin-top: 16px;
+  width: 100%;
+  height: 48px;
+  border-radius: 10px;
+  transform: skew(-8deg);
+  box-shadow:
+    0 3px #cd7b00,
+    0 6px 14px #10254e66;
+}
+small {
+  font: bold 28px Arial;
+}
+#dash {
+  width: clamp(220px, 20vw, 320px);
+  font-style: italic;
+  filter: drop-shadow(0 3px 3px #061b35aa);
+  transform: skew(-10deg);
+}
+.digits {
+  justify-content: space-between;
+  align-items: baseline;
+  text-shadow: 0 3px #0b2244;
+  font-style: normal;
+}
+.digits strong {
+  font: 1000 clamp(68px, 6.8vw, 106px) / 0.95 Arial;
+  letter-spacing: -0.06em;
+}
+.digits b {
+  font-size: 17px;
+}
+.digits i {
+  font: bold 19px Arial;
+  background: var(--ink);
+  padding: 4px 9px;
+  border-radius: 5px;
+  color: var(--gold);
+}
+#meter {
+  display: flex;
+  gap: 3px;
+  margin: 7px 0;
+}
+#meter i {
+  background: #fff6;
+  height: 10px;
+  flex: 1;
+}
+#meter .lit {
+  background: white;
+}
+#meter i:nth-last-child(-n + 5) {
+  background: #ff777588;
+}
+#meter .lit:nth-last-child(-n + 5) {
+  background: #ff543d;
+}
+.nitro {
+  background: var(--ink);
+  padding: 7px 11px;
+  gap: 6px;
+  border-radius: 5px;
+  font: bold 15px Arial;
+}
+.nitro div {
+  flex: 1;
+  height: 9px;
+  background: #fff3;
+}
+.nitro i {
+  display: block;
+  height: 100%;
+  background: var(--cyan);
+  box-shadow: 0 0 10px #00ffff;
+}
+footer,
+#toast,
+#raceHud {
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 12px;
+  background: #0c2139ad;
+  padding: 10px 18px;
+  white-space: nowrap;
+}
+footer {
+  bottom: 4vh;
+  font-size: 13px;
+  gap: 4px;
+}
+kbd {
+  font: bold 13px Arial;
+  padding: 4px 6px;
+  border: 1px solid #fffb;
+  border-bottom-width: 2px;
+  border-radius: 5px;
+}
+kbd:nth-child(n + 5) {
+  margin-left: 11px;
+}
+#toast {
+  top: 22%;
+  font-size: 21px;
+  color: var(--gold);
+}
+#raceHud {
+  top: 5%;
+  text-align: center;
+}
+#clock {
+  display: block;
+  font: italic 900 28px Arial;
+}
+#gate {
+  color: var(--cyan);
+}
+dialog {
+  width: min(360px, 90vw);
+  border-radius: 22px;
+  background: #0c2344f5;
+  color: white;
+  text-align: center;
+  border: 1px solid #fff7;
+  padding: 22px;
+}
+dialog::backdrop {
+  background: #06295366;
+  backdrop-filter: blur(5px);
+}
+dialog button {
+  width: 100%;
+  border-radius: 9px;
+  padding: 10px;
+  margin-top: 12px;
+}
+dialog p {
+  line-height: 1.8;
+  white-space: pre-line;
+}
+h2 {
+  margin: 0;
+  font-style: italic;
+}
+#touch,
+[hidden] {
+  display: none !important;
+}
+@media (pointer: coarse), (max-width: 900px) {
+  footer {
+    display: none;
+  }
+  #touch {
+    display: flex !important;
+    left: var(--edge);
+    right: var(--edge);
+    bottom: max(4vh, env(safe-area-inset-bottom));
+    align-items: flex-end;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  #touch div {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+  }
+  #touch button {
+    pointer-events: auto;
+    border: 2px solid #fffc;
+    width: clamp(61px, 9vw, 88px);
+    height: clamp(56px, 13vh, 80px);
+    border-radius: 20px;
+    background: #0b2343ac;
+    font-size: 18px;
+  }
+  #touch div:first-child button {
+    font-size: 28px;
+  }
+  #touch [data-key="up"] {
+    background: #ffd12aeb;
+    color: #0c2043;
+  }
+  #touch [data-key="boost"] {
+    background: #03b9dddc;
+  }
+  nav button {
+    width: 37px;
+    height: 37px;
+    border-radius: 11px;
+  }
+  nav {
+    gap: 5px;
+  }
+  .logo {
+    font-size: 24px;
+  }
+  .location {
+    font-size: 11px;
+    margin-top: 7px;
+    padding: 4px 8px;
+  }
+  aside {
+    width: 102px;
+    top: calc(max(4vh, env(safe-area-inset-top), 14px) + 70px);
+    bottom: auto;
+  }
+  #race {
+    font-size: 13px;
+    gap: 3px;
+    height: 34px;
+    margin-top: 6px;
+  }
+  #race small {
+    display: none;
+  }
+  #dash {
+    width: 145px;
+    bottom: auto;
+    top: calc(max(4vh, env(safe-area-inset-top), 14px) + 50px);
+  }
+  .digits strong {
+    font-size: 44px;
+  }
+  .digits b,
+  .digits i,
+  .nitro {
+    font-size: 11px;
+  }
+  #meter {
+    margin: 3px 0;
+    gap: 2px;
+  }
+  #meter i {
+    height: 5px;
+  }
+  .nitro {
+    padding: 3px 5px;
+  }
+  #toast {
+    top: 34%;
+    font-size: 15px;
+  }
+  #raceHud {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+  #clock {
+    font-size: 20px;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  #raceHud {
+    top: 26%;
+  }
+  #toast {
+    top: 35%;
+  }
+  #touch {
+    bottom: 5vh;
+  }
+  #touch div {
+    gap: 6px;
+  }
+  #touch button {
+    height: 67px;
+  }
+}
+@media (max-height: 450px) {
+  aside {
+    width: 84px;
+    top: 82px;
+  }
+  #race {
+    font-size: 12px;
+  }
+  #touch button {
+    height: 51px;
+  }
+  #touch div {
+    gap: 5px;
+  }
+}
